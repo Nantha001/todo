@@ -4,9 +4,11 @@ const express = require("express");
 const cors = require("cors");
 const app = express();
 const sqlite3=require("sqlite3");
+const path=require("path");
 
+const dbPath=path.resolve(__dirname,"./todo.db")
 
-const db=new sqlite3.Database("./todo.db",(err)=>{
+const db=new sqlite3.Database(dbPath,(err)=>{
     if(err){
         console.log("Database Error Intialzation ",err)
     }else{
